@@ -58,17 +58,32 @@ Manusia (`person`) hanya boleh memakai sistem atau aplikasi (`role app`). Ia tid
 Relasi boleh ditulis di top-level file, atau di dalam blok elemen mana pun. Path di dalamnya dibaca **relatif terhadap blok tempat relasi itu ditulis**:
 
 ```dim
+// main.dim
+dim "0.6";
+
 system shop "Online Shop" {
+  container web "Web App" { role app; }
+
   container api "API" {
     role service;
-    component orders "Orders" { description "Menyimpan order."; }
-    saveOrder: orders -> db "INSERT orders" { op write; }
+
+    component orders "Orders" {
+      description "Menyimpan order.";
+
+      record order "Order" {
+        description "Order yang sudah dibuat.";
+        field id: uuid;
+      }
+    }
+
+    saveOrder: orders -> db "INSERT orders" { op write; data push orders.order; }
   }
+
   container db "Postgres" { role database; }
 }
 ```
 
-Untuk setiap path, nama pertamanya dicari mulai dari blok tempat relasi ditulis. Kalau tidak ketemu, pencarian naik ke blok di atasnya, terus sampai top-level. Di contoh ini, `orders` ditemukan di `shop.api`, dan `db` ditemukan di `shop`. Setelah nama pertama ketemu, sisa path harus berupa anak langsung, berturut-turut.
+Untuk setiap path, nama pertamanya dicari mulai dari blok tempat relasi ditulis. Kalau tidak ketemu, pencarian naik ke blok di atasnya, terus sampai top-level. Di contoh ini, `orders` ditemukan di `shop.api`, dan `db` ditemukan di `shop`. `orders.order` di `data` adalah path tipe, dan dicari dengan cara yang sama. Setelah nama pertama ketemu, sisa path harus berupa anak langsung, berturut-turut.
 
 **Nama yang sama di dua tingkat.** Kalau nama pertama sebuah path ditemukan di satu tingkat, tapi tingkat yang lebih luar juga punya anak dengan nama itu, pembaca tidak bisa tahu mana yang dimaksud. dim menolaknya dengan error `E209`. Tulis path yang lebih panjang (`api.payments`), `this` untuk elemen yang bloknya sedang ditulis, atau path absolut yang diawali `::` (`::shop.api.payments`).
 
@@ -83,4 +98,4 @@ Aturan lengkapnya ada di [spesifikasi §9](/id/referensi/spesifikasi/relasi/#9-r
 
 ## Cek hasilnya
 
-Ganti `op write` di `saveOrder` dengan `op read`, lalu jalankan `dim check`. Pesannya `E406`, karena `data push` tidak cocok dengan `read`. Kembalikan, lalu ubah tujuan relasi ke `shop.web`, yang berperan `app`, dan pastikan pesannya berganti menjadi `E405`: `write` hanya boleh ke penyimpanan.
+Simpan contoh terakhir sebagai `main.dim` di samping `dim.config` (`dim init` membuatkannya), lalu jalankan `dim check main.dim`: tidak ada yang dicetak. Ganti `op write` di `saveOrder` dengan `op read`, lalu jalankan lagi. Pesannya `E406`, karena `data push` tidak cocok dengan `read`. Kembalikan, lalu ubah tujuan relasi ke `web`, yang berperan `app`, dan pastikan pesannya berganti menjadi `E405`: `write` hanya boleh ke penyimpanan.

@@ -7,6 +7,10 @@ description: Choose a tool to write, validate or share a map.
 
 To check a model in a terminal or CI, run the script from the [tutorial](/mulai/). For a multi-file model, pass the entry file and the contents of each import to [`compileProject`](/referensi/cli/). CI can use the script’s exit code as its check result.
 
+## dim CLI
+
+If you build from the main repository, the [`dim` command](/referensi/baris-perintah/) checks, exports, and formats a project directly: `dim check main.dim` and `dim fmt --check` in CI. The `dim check` steps in the guides use it.
+
 ## Web map
 
 If reviewers need to explore the model in a browser, [embed a map on an Astro page](/ekosistem/peta-web/). Readers can zoom in and select relations.

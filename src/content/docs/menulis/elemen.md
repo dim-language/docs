@@ -8,6 +8,9 @@ The checkout team owns one API and one database. Put both inside the store syste
 A dim model is made of nested **elements** and the **relations** between them. This page covers elements. Relations are covered in [Connect two elements](/menulis/relasi/).
 
 ```dim
+// shop.dim
+dim "0.6";
+
 system shop "Online Shop" {
   description "An online store for shoppers in Indonesia.";
 
@@ -124,4 +127,16 @@ The full rules are in [specification §3–§6](/referensi/spesifikasi/sintaks/#
 
 ## Check the result
 
-Save the first example as `shop.dim` next to a `dim.config` that declares `kotlin`, `postgres`, and the tag `checkoutTeam`, then run `dim check shop.dim`. Remove `role database;` from `db` and run it again: the message points to that container with `E205`.
+Save the first example as `shop.dim`, and this `dim.config` next to it:
+
+```dim
+// dim.config
+dim "0.6";
+
+tech kotlin "Kotlin";
+tech postgres "PostgreSQL";
+
+tag checkoutTeam "Owned by the checkout team";
+```
+
+Run `dim check shop.dim`: a valid model prints nothing. Remove `role database;` from `db` and run it again: the message points to that container with `E205`.

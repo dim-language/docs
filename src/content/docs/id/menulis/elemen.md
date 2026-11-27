@@ -8,6 +8,9 @@ Tim checkout punya satu API dan satu database. Letakkan keduanya di dalam sistem
 Model dim terdiri dari **elemen** yang bersarang, dan **relasi** di antara elemen-elemen itu. Halaman ini membahas elemen. Relasi dibahas di [Hubungkan dua elemen](/id/menulis/relasi/).
 
 ```dim
+// shop.dim
+dim "0.6";
+
 system shop "Online Shop" {
   description "Toko online untuk pembeli di Indonesia.";
 
@@ -124,4 +127,16 @@ Aturan lengkapnya ada di [spesifikasi §3–§6](/id/referensi/spesifikasi/sinta
 
 ## Cek hasilnya
 
-Simpan contoh pertama sebagai `shop.dim` di samping `dim.config` yang mendeklarasikan `kotlin`, `postgres`, dan tag `checkoutTeam`, lalu jalankan `dim check shop.dim`. Hapus `role database;` dari `db` dan jalankan lagi: pesannya menunjuk container itu dengan `E205`.
+Simpan contoh pertama sebagai `shop.dim`, dan `dim.config` ini di sampingnya:
+
+```dim
+// dim.config
+dim "0.6";
+
+tech kotlin "Kotlin";
+tech postgres "PostgreSQL";
+
+tag checkoutTeam "Dikelola tim checkout";
+```
+
+Jalankan `dim check shop.dim`: model yang valid tidak mencetak apa pun. Hapus `role database;` dari `db` dan jalankan lagi: pesannya menunjuk container itu dengan `E205`.

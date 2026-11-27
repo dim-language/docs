@@ -2,7 +2,7 @@
   "name": "dim",
   "displayName": "dim",
   "scopeName": "source.dim",
-  "comment": "{{kinds}}, {{attributes}}, dan {{values}} diisi dari @dim/sdk/vocab.json oleh astro.config.mjs",
+  "comment": "{{kinds}}, {{statements}}, {{attributes}}, {{types}}, dan {{values}} diisi dari @dim/sdk/vocab.json oleh astro.config.mjs",
   "fileTypes": [
     "dim"
   ],
@@ -82,7 +82,7 @@
           }
         },
         {
-          "comment": "Komposisi file dan flow (v0.3): keyword diikuti string, path, atau id",
+          "comment": "Komposisi file dan versi: keyword diikuti string",
           "match": "\\b(import|amends|dim)\\b(?=\\s*\")",
           "name": "keyword.control.import.dim"
         },
@@ -91,7 +91,8 @@
           "name": "keyword.control.dim"
         },
         {
-          "match": "\\b(flow)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "comment": "Statement yang memberi id: flow, deploy, dan cabang flow",
+          "match": "\\b(flow|deploy|opt|alt|case|par|lane)\\s+([A-Za-z_][A-Za-z0-9_]*)(?!\\s*(->|\\.))",
           "captures": {
             "1": {
               "name": "storage.type.flow.dim"
@@ -102,13 +103,13 @@
           }
         },
         {
-          "comment": "this: awal path (v0.5)",
+          "comment": "this: awal path",
           "name": "variable.language.this.dim",
           "match": "\\bthis\\b"
         },
         {
-          "comment": "Id relasi eksplisit: <id>: a -> b",
-          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?!:)",
+          "comment": "Id relasi: <id>: a -> b. Member seperti `field id: uuid;` tidak punya ->, jadi tidak ikut.",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?!:)(?=[^;{}]*->)",
           "captures": {
             "1": {
               "name": "entity.name.label.dim"
@@ -119,19 +120,29 @@
           }
         },
         {
+          "comment": "Keyword statement lain: step, alt, par, deploy, omit, tag, scope, root, style, …",
+          "match": "\\b({{statements}})\\b(?!\\s*(->|\\.|:))",
+          "name": "keyword.control.dim"
+        },
+        {
           "comment": "Atribut yang dikenal, kecuali kalau dipakai sebagai nama elemen di path",
           "match": "\\b({{attributes}})\\b(?!\\s*(->|\\.|:))",
           "name": "variable.other.property.dim"
         },
         {
-          "comment": "Nilai yang dikenal: op, arah data, shape, form, visibility, method HTTP, dan skema auth (kecuali none dan cookie)",
+          "comment": "Tipe primitif dim",
+          "match": "\\b({{types}})\\b(?!\\s*(->|\\.|:))",
+          "name": "support.constant.type.dim"
+        },
+        {
+          "comment": "Nilai yang dikenal: op, arah data, role, paradigm, visibility, method HTTP, skema auth (kecuali none dan cookie), ikon, dan warna",
           "match": "\\b({{values}})\\b(?!\\s*(->|\\.|:))",
           "name": "constant.language.dim"
         },
         {
-          "comment": "Bilangan bulat (v0.4), mis. status HTTP",
+          "comment": "Bilangan bulat dan durasi, mis. status HTTP atau 30s",
           "name": "constant.numeric.integer.dim",
-          "match": "\\b[0-9]+\\b"
+          "match": "\\b[0-9]+(ms|s|m|h|d)?\\b"
         },
         {
           "name": "keyword.operator.arrow.dim",
