@@ -8,9 +8,15 @@ import { darkTheme, lightTheme } from './src/code/themes.mjs';
 // Grammar dim untuk Shiki. Daftar katanya (`{{kinds}}`, `{{attributes}}`, …) diisi dari kosakata compiler,
 // yang dirilis bersama runtime SDK.
 const vocab = JSON.parse(readFileSync(new URL(import.meta.resolve('@dim/sdk/vocab.json')), 'utf-8'));
+// Keyword yang sudah punya pola sendiri di grammar, atau yang juga atribut (`tech`), tidak ikut `statements`.
+const ownPattern = ['dim', 'import', 'amends', 'extend', 'remove', 'unset', 'flow'];
 const words = {
 	kinds: vocab.kinds,
+	statements: vocab.statementKeywords.filter(
+		(/** @type {string} */ w) => !ownPattern.includes(w) && !vocab.attributes.includes(w),
+	),
 	attributes: vocab.attributes,
+	types: vocab.types,
 	// `none` dan `cookie` (skema auth) dibiarkan polos; `cookie` sudah berwarna sebagai atribut endpoint.
 	values: vocab.values.filter((/** @type {string} */ w) => w !== 'none' && w !== 'cookie'),
 };
@@ -111,7 +117,7 @@ export default defineConfig({
 				{
 					label: 'Reference', translations: { id: 'Referensi' },
 					items: [
-						{ slug: 'referensi' }, { slug: 'referensi/cli' },
+						{ slug: 'referensi' }, { slug: 'referensi/cli' }, { slug: 'referensi/baris-perintah' },
 						{
 							label: 'Language specification',
 							translations: { id: 'Spesifikasi bahasa' },

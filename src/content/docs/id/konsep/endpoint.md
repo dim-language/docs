@@ -8,6 +8,9 @@ Tim login menambah route untuk menukar email dan password dengan sesi. Tulis kon
 Endpoint adalah **antarmuka** sebuah component. Endpoint berdiri sendiri, terpisah dari kode yang menanganinya, jadi kontrak API bisa ditulis sebelum kodenya ada, atau tanpa memodelkan level kode sama sekali. Kontrak ini cukup ditulis sekali. Relasi dari pemanggil mengambil label dan datanya dari sana.
 
 ```dim
+// main.dim
+dim "0.6";
+
 system app "App" {
   container web "Web App" {
     role app;
@@ -136,4 +139,13 @@ Aturan lengkapnya ada di [spesifikasi §10](/id/referensi/spesifikasi/endpoint/#
 
 ## Cek hasilnya
 
-Ikuti `loginPost` sampai endpoint. Gabungkan prefix dan path, lalu cocokkan `POST /v1/auth/login`, body `LoginRequest`, dan respons `AuthSession` dengan test route. Lalu ubah path menjadi `"/login/{attempt}"` tanpa menambah `param`, dan jalankan `dim check`: pesannya `E503`.
+Simpan contoh pertama sebagai `main.dim`, dan `dim.config` ini di sampingnya:
+
+```dim
+// dim.config
+dim "0.6";
+
+tech nestjs "NestJS";
+```
+
+Jalankan `dim check main.dim`: tidak ada yang dicetak. Ikuti `loginPost` sampai endpoint. Gabungkan prefix dan path, lalu cocokkan `POST /v1/auth/login`, body `LoginRequest`, dan respons `AuthSession` dengan test route. Lalu ubah path menjadi `"/login/{attempt}"` tanpa menambah `param`, dan jalankan `dim check`: pesannya `E503`.

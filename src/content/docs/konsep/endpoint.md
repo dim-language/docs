@@ -8,6 +8,9 @@ The sign-in team adds a route that exchanges an email and password for a session
 An endpoint is a component's **interface**. It stands on its own, separate from the code that handles it, so an API contract can be written before its code exists, or without modeling the code level at all. The contract is written once. Relations from callers take their label and data from it.
 
 ```dim
+// main.dim
+dim "0.6";
+
 system app "App" {
   container web "Web App" {
     role app;
@@ -136,4 +139,13 @@ The full rules are in [specification §10](/referensi/spesifikasi/endpoint/#10-e
 
 ## Check the result
 
-Follow `loginPost` to its endpoint. Join the prefixes and the path, then match `POST /v1/auth/login`, the `LoginRequest` body, and the `AuthSession` response against the route's test. Then change the path to `"/login/{attempt}"` without adding a `param`, and run `dim check`: the message is `E503`.
+Save the first example as `main.dim`, and this `dim.config` next to it:
+
+```dim
+// dim.config
+dim "0.6";
+
+tech nestjs "NestJS";
+```
+
+Run `dim check main.dim`: it prints nothing. Follow `loginPost` to its endpoint. Join the prefixes and the path, then match `POST /v1/auth/login`, the `LoginRequest` body, and the `AuthSession` response against the route's test. Then change the path to `"/login/{attempt}"` without adding a `param`, and run `dim check`: the message is `E503`.

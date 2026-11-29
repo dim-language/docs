@@ -114,7 +114,7 @@ flow checkout "Checkout" {
   step charging "Charge first";
   alt {
     case paid "Payment succeeded" { step saveOrder; }
-    case declined "Payment declined" { step showError; }
+    case declined "Payment declined" { step queueEmail "Email the shopper"; }
   }
 }
 ```
@@ -130,7 +130,7 @@ Examples are in [File composition](/konsep/komposisi/).
 
 ## 8. Keep it correct
 
-- Run `dim check` in CI, so paths that no longer exist and mistyped properties are caught right away. Every violation is an error, so a model that passes is consistent.
+- Run [`dim check`](/referensi/baris-perintah/#dim-check) in CI, so paths that no longer exist and mistyped properties are caught right away. Every violation is an error, so a model that passes is consistent.
 - Change the model in the same pull request as the code.
 - Run `dim fmt`, so every file always has the same order and layout.
 

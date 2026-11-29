@@ -7,6 +7,10 @@ description: Pilih alat untuk menulis, memvalidasi, atau membagikan peta.
 
 Untuk mengecek model di terminal atau CI, jalankan skrip dari [tutorial](/id/mulai/). Untuk beberapa file, kirim file utama dan isi setiap import ke [`compileProject`](/id/referensi/cli/). Kode keluar skrip bisa dipakai sebagai hasil pemeriksaan CI.
 
+## CLI dim
+
+Kalau kamu mem-build dari repositori utama, [perintah `dim`](/id/referensi/baris-perintah/) memeriksa, mengekspor, dan memformat proyek secara langsung: `dim check main.dim` dan `dim fmt --check` di CI. Langkah `dim check` di panduan memakai perintah ini.
+
 ## Peta web
 
 Kalau reviewer perlu menjelajahi model di browser, [pasang peta di halaman Astro](/id/ekosistem/peta-web/). Pembaca bisa memperbesar peta dan memilih relasi.

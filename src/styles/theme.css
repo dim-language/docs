@@ -195,6 +195,13 @@ main:has(.dim-landing) > .content-panel:has(#_top) {
 	margin: 0;
 }
 
+/* Di layar sempit peta dimulai di skala yang terbaca dan digeser, jadi kanvasnya dibuat lebih tinggi. */
+@media (max-width: 40rem) {
+	.dim-demo > .zoom-map {
+		--zm-viewport-height: clamp(20rem, 62svh, 34rem);
+	}
+}
+
 .dim-landing > section {
 	max-inline-size: 80rem;
 	margin: 4.5rem auto 0;

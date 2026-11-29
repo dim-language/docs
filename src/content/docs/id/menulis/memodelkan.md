@@ -114,7 +114,7 @@ flow checkout "Checkout" {
   step charging "Tagih dulu";
   alt {
     case paid "Pembayaran berhasil" { step saveOrder; }
-    case declined "Pembayaran ditolak" { step showError; }
+    case declined "Pembayaran ditolak" { step queueEmail "Kirim email ke pembeli"; }
   }
 }
 ```
@@ -130,7 +130,7 @@ Contohnya ada di [Komposisi file](/id/konsep/komposisi/).
 
 ## 8. Jaga supaya tetap benar
 
-- Jalankan `dim check` di CI, supaya path yang tidak ada lagi atau properti yang salah ketik langsung ketahuan. Semua pelanggaran adalah error, jadi model yang lolos pemeriksaan memang konsisten.
+- Jalankan [`dim check`](/id/referensi/baris-perintah/#dim-check) di CI, supaya path yang tidak ada lagi atau properti yang salah ketik langsung ketahuan. Semua pelanggaran adalah error, jadi model yang lolos pemeriksaan memang konsisten.
 - Ubah model di pull request yang sama dengan perubahan kodenya.
 - Jalankan `dim fmt`, supaya urutan dan tata letak isi setiap file selalu sama.
 

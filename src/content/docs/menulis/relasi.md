@@ -58,17 +58,32 @@ A `person` can only use a system or an application (`role app`). People don't ca
 A relation can be written at the top level of a file, or inside any element's block. Its paths are read **relative to the block where the relation is written**:
 
 ```dim
+// main.dim
+dim "0.6";
+
 system shop "Online Shop" {
+  container web "Web App" { role app; }
+
   container api "API" {
     role service;
-    component orders "Orders" { description "Stores orders."; }
-    saveOrder: orders -> db "INSERT orders" { op write; }
+
+    component orders "Orders" {
+      description "Stores orders.";
+
+      record order "Order" {
+        description "A placed order.";
+        field id: uuid;
+      }
+    }
+
+    saveOrder: orders -> db "INSERT orders" { op write; data push orders.order; }
   }
+
   container db "Postgres" { role database; }
 }
 ```
 
-For each path, the first name is looked up starting at the block where the relation is written. If it isn't found, the lookup moves up to the enclosing block, all the way to the top level. In this example, `orders` is found in `shop.api`, and `db` is found in `shop`. Once the first name is found, the rest of the path must be direct children, one after another.
+For each path, the first name is looked up starting at the block where the relation is written. If it isn't found, the lookup moves up to the enclosing block, all the way to the top level. In this example, `orders` is found in `shop.api`, and `db` is found in `shop`. `orders.order` in `data` is a type path, and it resolves the same way. Once the first name is found, the rest of the path must be direct children, one after another.
 
 **The same name at two levels.** If the first name of a path is found at one level, but an outer level also has a child with that name, a reader can't tell which is meant. dim rejects it with `E209`. Write a longer path (`api.payments`), `this` for the element whose block you're in, or an absolute path starting with `::` (`::shop.api.payments`).
 
@@ -83,4 +98,4 @@ The full rules are in [specification §9](/referensi/spesifikasi/relasi/#9-relat
 
 ## Check the result
 
-Change `op write` in `saveOrder` to `op read`, then run `dim check`. The message is `E406`, because `data push` doesn't fit `read`. Change it back, then point the relation at `shop.web`, which has the `app` role, and confirm the message becomes `E405`: `write` can only target storage.
+Save the last example as `main.dim` next to a `dim.config` (`dim init` creates one), then run `dim check main.dim`: it prints nothing. Change `op write` in `saveOrder` to `op read` and run it again. The message is `E406`, because `data push` doesn't fit `read`. Change it back, then point the relation at `web`, which has the `app` role, and confirm the message becomes `E405`: `write` can only target storage.
